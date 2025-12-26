@@ -1,0 +1,540 @@
+/* Variables - Paleta de azules extendida */
+:root {
+    /* Paleta Alto Contraste */
+    --primary: #022C80;
+    /* Azul Marino Profundo (Más oscuro que antes) */
+    --accent: #0066FF;
+    /* Azul Eléctrico Vibrante */
+    --contrast: #0F172A;
+    /* Casi negro para textos principales */
+
+    --light-blue: #F0F7FF;
+    /* Fondo muy claro y limpio */
+
+    /* Variaciones para SVGs y Fondos */
+    --sky-100: #E0F2FE;
+    --sky-200: #BAE6FD;
+    --blue-100: #DBEAFE;
+    --blue-200: #BFDBFE;
+    --blue-300: #93C5FD;
+    --blue-400: #60A5FA;
+
+    --text: #1E293B;
+    /* Grioscuro profundo */
+    --text-light: #475569;
+    /* Gris medio legible */
+    --white: #FFFFFF;
+    --border: #CBD5E1;
+    /* Bordes más definidos */
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background: var(--white);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Navbar */
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    z-index: 1000;
+    padding: 1.5rem 0;
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+
+
+
+
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    width: 32px;
+    height: 42px;
+}
+
+/* Animación de entrada para logo relleno */
+.logo-icon path {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeInLogo 1.5s ease forwards;
+    transform-origin: center;
+}
+
+@keyframes fadeInLogo {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover en el logo */
+.logo {
+    cursor: pointer;
+}
+
+.logo:hover .logo-icon {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+/* Sombra suave al hover en el path */
+.logo:hover .logo-icon path {
+    filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.4));
+}
+
+.logo-text {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.divider {
+    margin: 0 0.4rem;
+    color: var(--text-light);
+}
+
+.accent {
+    color: var(--primary);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-menu a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+    transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+    color: var(--primary);
+}
+
+.btn-contact {
+    color: var(--primary) !important;
+    font-weight: 500;
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    padding: 10rem 0 6rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--light-blue) 0%, var(--white) 100%);
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+.hero-bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+}
+
+.hero-bg-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.15;
+}
+
+.hero-bg-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(239, 246, 255, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%);
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    overflow: hidden;
+}
+
+.hero-wave {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+}
+
+.hero-icon {
+    margin-bottom: 2rem;
+    display: inline-block;
+}
+
+.hero-icon svg {
+    width: 80px;
+    height: 80px;
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.02);
+    }
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    color: var(--text-light);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+}
+
+/* WhatsApp Button */
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.whatsapp-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Beneficios */
+.beneficios {
+    padding: 5rem 0;
+}
+
+.beneficios h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1.5rem;
+}
+
+.card-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* Instrumentos */
+.instrumentos {
+    padding: 5rem 0;
+    background: var(--light-blue);
+}
+
+.instrumentos h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.instrumentos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.instrumento-item {
+    background: var(--white);
+    padding: 2rem 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.instrumento-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.instrumento-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(30, 64, 175, 0.12);
+}
+
+.instrumento-item:hover .instrumento-icon svg {
+    transform: scale(1.08);
+}
+
+.instrumento-icon {
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.instrumento-icon svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s;
+}
+
+.instrumento-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+/* CTA Section */
+.cta-section {
+    position: relative;
+    padding: 5rem 0;
+    background: linear-gradient(135deg, var(--primary) 0%, #1E3A8A 100%);
+    text-align: center;
+    overflow: hidden;
+}
+
+.cta-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.cta-notes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0.5;
+}
+
+.cta-section h2 {
+    position: relative;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 1rem;
+}
+
+.cta-section p {
+    position: relative;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.cta-section .btn-primary {
+    position: relative;
+    background: var(--white);
+    color: var(--primary);
+}
+
+.cta-section .btn-primary:hover {
+    background: var(--blue-100);
+}
+
+/* Footer */
+.footer {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.footer-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.footer-logo span {
+    font-weight: 500;
+    color: var(--text);
+}
+
+.footer p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+
+    .hero {
+        padding: 8rem 0 4rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero-icon svg {
+        width: 60px;
+        height: 60px;
+    }
+
+    .beneficios,
+    .instrumentos,
+    .cta-section {
+        padding: 3rem 0;
+    }
+
+    .instrumentos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .instrumento-icon {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    .instrumentos-grid {
+        grid-template-columns: 1fr;
+    }
+}
